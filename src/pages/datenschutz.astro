@@ -25,7 +25,10 @@ const postfach =
     ? { naam: 'Google (Gmail)', adres: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland', link: 'https://policies.google.com/privacy?hl=de', linkText: 'Datenschutzerklärung von Google' }
     : ['hotmail.com', 'outlook.com', 'live.com', 'outlook.de', 'hotmail.de'].includes(domein)
       ? { naam: 'Microsoft (Outlook.com)', adres: 'Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irland', link: 'https://privacy.microsoft.com/de-de/privacystatement', linkText: 'Datenschutzerklärung von Microsoft' }
-      : null;
+      // eigen domein: het postvak staat bij Hostinger (zelfde als Werkstatt600)
+      : ['werkstatt600.de', 'werkstatt600.com', 'waldweben.com'].includes(domein)
+        ? { naam: 'Hostinger', adres: 'Hostinger, UAB, Švitrigailos g. 34, 03230 Vilnius, Litauen', link: 'https://www.hostinger.com/legal/privacy-policy', linkText: 'Datenschutzerklärung von Hostinger', eu: true }
+        : null;
 ---
 <Base title="Datenschutz" description={`Datenschutzerklärung von ${site.name}.`}>
   <section class="section legal">

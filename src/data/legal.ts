@@ -2,6 +2,7 @@ import { site } from './site';
 
 /**
  * GEGEVENS VOOR IMPRESSUM EN DATENSCHUTZERKLÄRUNG
+ * Overgenomen van Werkstatt600 (Peter, 12-12-2026).
  * ------------------------------------------------------------------
  * Alles tussen [vierkante haken] is nog een placeholder en wordt op de
  * site gemarkeerd weergegeven. Beide pagina's halen alles uit dit bestand.
@@ -11,11 +12,11 @@ import { site } from './site';
  */
 export const legal = {
   firma: 'Waldweben',
-  rechtsform: '[Rechtsform]',
-  inhaber: '[Inhaber]',
-  inhaberKurz: '[Inhaber kurz]',
-  strasse: '[Straße und Hausnummer]',
-  ort: '[PLZ Ort]',
+  rechtsform: 'Einzelunternehmen',
+  inhaber: 'Pieter Kranenburg',
+  inhaberKurz: 'P. Kranenburg',
+  strasse: 'Zum Bocksbergwerk 6',
+  ort: '38700 Braunlage',
   land: 'Deutschland',
   telefon: site.phone,
   email: site.email,

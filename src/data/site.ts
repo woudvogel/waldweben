@@ -17,8 +17,9 @@ export const site = {
 
   // Het contactformulier mailt naar dit adres. Verander je het, verifieer het
   // nieuwe adres dan eerst in Cloudflare (Email Routing → Destination addresses).
-  email: '[E-Mail-Adresse]',
-  phone: '',
+  // Zelfde postvak als Werkstatt600 (bij Hostinger), Peter 12-12-2026.
+  email: 'kontakt@werkstatt600.de',
+  phone: '+49 1575 4731473',
   // Dorpsnaam bewust niet op de site (Peter, 12-12-2026).
   location: 'Harz, Deutschland',
   // Social media: leeg = kolom 'Folgen' in de footer verdwijnt.
