@@ -1,0 +1,12 @@
+---
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <a href="/" class="brand">{site.name}</a>
+  <nav class="nav" aria-label="Hauptmenü">
+    {nav.map((item) => (
+      <a href={item.href} class:list={['nav__link', { btn: item.href === '/kontakt/' }]} aria-current={path.startsWith(item.href) && item.href !== '/' ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</header>

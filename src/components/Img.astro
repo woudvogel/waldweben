@@ -1,0 +1,37 @@
+---
+import { images, type ImageKey } from '../data/images';
+
+interface Props {
+  name: ImageKey;
+  /** beeldverhouding als breedte/hoogte, bijv. 4/5 */
+  ratio?: number;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  alt?: string;
+  style?: string;
+}
+
+const { name, ratio, sizes = '100vw', class: className, eager = false, alt, style } = Astro.props;
+const pic = images[name];
+const widths = [480, 800, 1200, 1600, 2200];
+const h = (w: number) => (ratio ? Math.round(w / ratio) : undefined);
+const srcset = widths.map((w) => `${pic.url(w, h(w))} ${w}w`).join(', ');
+const base = 1600;
+---
+<img
+  src={pic.url(base, h(base))}
+  srcset={srcset}
+  sizes={sizes}
+  alt={alt ?? pic.alt}
+  width={base}
+  height={h(base) ?? Math.round(base / 1.5)}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  class={className}
+  style={style}
+  data-placeholder={pic.placeholder ? '' : undefined}
+  data-mono={pic.mono ? '' : undefined}
+  data-donker={pic.donker ? '' : undefined}
+/>

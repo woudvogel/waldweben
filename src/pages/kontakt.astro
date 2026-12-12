@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { site } from '../data/site';
+---
+<Base title="Kontakt" description="Fragen Sie Ihren Aufenthalt in Waldweben an.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Ihr Aufenthalt in Waldweben</h1>
+
+      <div class="contact">
+        <div class="contact__info">
+          <div>
+            <span class="contact__label">E-Mail</span>
+            <a class="contact__big" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          {site.phone && (
+            <div>
+              <span class="contact__label">Telefon</span>
+              <a class="contact__big" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+            </div>
+          )}
+          <div>
+            <span class="contact__label">Lage</span>
+            <p>{site.location}</p>
+          </div>
+        </div>
+
+        <!-- Het formulier wordt verstuurd naar /api/kontakt (worker/index.ts), die het per e-mail doorstuurt naar site.email. -->
+        <form class="form" data-contact-form action="/api/kontakt" method="post">
+          <div class="form__fields">
+            <div class="form__row">
+              <div class="field">
+                <label for="anreise">Anreise</label>
+                <input id="anreise" name="anreise" type="date" />
+              </div>
+              <div class="field">
+                <label for="abreise">Abreise</label>
+                <input id="abreise" name="abreise" type="date" />
+              </div>
+              <div class="field">
+                <label for="gaeste">Gäste</label>
+                <input id="gaeste" name="gaeste" type="number" min="1" max="20" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" maxlength="200" required />
+            </div>
+            <div class="field">
+              <label for="email">E-Mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+            </div>
+            <div class="field">
+              <label for="nachricht">Nachricht</label>
+              <textarea id="nachricht" name="nachricht" maxlength="5000" required></textarea>
+            </div>
+            <!-- Honeypot tegen spam: onzichtbaar voor bezoekers, bots vullen het in. -->
+            <div class="form__hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div><button class="btn" type="submit" data-submit>
+              <span data-submit-label>Anfrage senden</span> <Arrow />
+            </button></div>
+            <p class="form__note">Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutz/#kontakt">Datenschutzerklärung</a>.</p>
+          </div>
+
+          <div class="form__msg form__msg--ok" id="gesendet" role="status" tabindex="-1">
+            <p class="form__msg-title">Danke, Ihre Nachricht ist angekommen.</p>
+            <p>Wir melden uns so bald wie möglich bei Ihnen.</p>
+          </div>
+          <div class="form__msg form__msg--error" id="fehler" role="alert" tabindex="-1">
+            <p class="form__msg-title">Ihre Nachricht konnte nicht gesendet werden.</p>
+            <p data-error-text>Bitte versuchen Sie es in einem Moment noch einmal oder schreiben Sie uns direkt an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]')!;
+    const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const ok = form.querySelector<HTMLElement>('#gesendet')!;
+    const error = form.querySelector<HTMLElement>('#fehler')!;
+    const errorText = error.querySelector<HTMLElement>('[data-error-text]')!;
+    const defaultError = errorText.innerHTML;
+
+    const show = (el: HTMLElement) => {
+      [ok, error].forEach((m) => m.classList.toggle('is-shown', m === el));
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      label.textContent = 'Wird gesendet …';
+      error.classList.remove('is-shown');
+
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({ ok: false }));
+        if (!res.ok || !data.ok) throw data;
+        form.classList.add('is-sent');
+        form.reset();
+        show(ok);
+      } catch (err) {
+        errorText.innerHTML = (err as { fout?: string })?.fout === 'ungueltig'
+          ? 'Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.'
+          : defaultError;
+        show(error);
+      } finally {
+        button.disabled = false;
+        form.removeAttribute('aria-busy');
+        label.textContent = 'Anfrage senden';
+      }
+    });
+  </script>
+</Base>

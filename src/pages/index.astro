@@ -1,0 +1,30 @@
+---
+// Tijdelijke startpagina (stap 1). Ontwerp en teksten volgen in stap 2 en 3.
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Arrow from '../components/Arrow.astro';
+---
+<Base>
+  <section class="hero">
+    <Img name="hero" eager sizes="100vw" class="hero__img" />
+    <div class="wrap hero__text">
+      <h1>Ankommen im Harz.</h1>
+      <p>Ein Ferienhaus am Dorfrand, mitten in der Natur.</p>
+      <a class="btn" href="/kontakt/">Anfrage senden <Arrow /></a>
+    </div>
+  </section>
+
+  <section class="section" id="haus">
+    <div class="wrap prose">
+      <h2>Das Haus</h2>
+      <p>Ein großzügiges Ferienhaus am Rand eines Dorfes, umgeben von Wald und Wiesen.</p>
+    </div>
+  </section>
+
+  <section class="section" id="garten">
+    <div class="wrap prose">
+      <h2>Garten & Pavillon</h2>
+      <p>Ein großer Garten mit fester Sitzrunde und Feuerschale. Im Pavillon warten ein holzbeheizter Hot Tub, eine Sauna und ein überdachter, offener Ruhebereich.</p>
+    </div>
+  </section>
+</Base>

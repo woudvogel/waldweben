@@ -1,0 +1,28 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+<!-- Eerste opzet (stap 1). Wordt in stap 2 samen met Peter uitgewerkt. -->
+
+## Platform
+
+web
+
+## Product Purpose
+Waldweben is een luxe vakantiehuis aan de rand van een dorp, midden in de natuur in de Harz (Duitsland). De site moet laten voelen hoe het is om daar te verblijven en bezoekers naar een aanvraag brengen.
+
+## Wat er is (door Peter bevestigd)
+- Vakantiehuis aan de dorpsrand, midden in de natuur, Harz.
+- Grote tuin met een vaste zitkring en vuurschaal.
+- Paviljoen met houtgestookte hottub, sauna en een overdekt maar open relaxgedeelte.
+
+## Uitstraling
+Luxe, maar vooral genieten en welbehagen.
+
+## Capabilities and Constraints
+- Astro-site, statisch, op Cloudflare Workers; contactformulier POST naar /api/kontakt (Worker + Cloudflare Email Routing).
+- Hele site in het Duits, Sie-vorm.
+- Impressum en Datenschutzerklärung zijn verplicht en halen gegevens uit src/data/legal.ts.
+- Geen cookies, geen analytics, lettertypen lokaal.
+
+## Nog in te vullen
+Doelgroep, aantal gasten en kamers, ligging (dorp), boeken (eigen aanvraag of platform), prijzen, beeldmateriaal, logo en kleuren, domein.

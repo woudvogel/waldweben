@@ -1,0 +1,21 @@
+// Cloudflare Workers-configuratie.
+// De site is statisch (Astro bouwt naar ./dist). Een kleine Worker (worker/index.ts)
+// handelt alleen /api/* af: het contactformulier dat e-mail verstuurt.
+{
+  "name": "waldweben",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Alleen /api/* gaat eerst naar de Worker; al het andere komt direct uit ./dist.
+    "run_worker_first": ["/api/*"]
+  },
+  // E-mail versturen via Cloudflare Email Routing. Werkt alleen naar adressen die
+  // in het Cloudflare-dashboard als "Destination address" zijn geverifieerd.
+  "send_email": [{ "name": "MAIL" }],
+  "observability": { "enabled": true },
+  // Nodig voor preview-builds van pull requests (`wrangler preview`). Mag leeg blijven.
+  "previews": {}
+}

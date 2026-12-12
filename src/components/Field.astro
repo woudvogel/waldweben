@@ -1,0 +1,7 @@
+---
+// Toont een waarde uit src/data/legal.ts; placeholders worden gemarkeerd.
+import { isTodo } from '../data/legal';
+interface Props { value: string }
+const { value } = Astro.props;
+---
+<span class:list={[{ todo: isTodo(value) }]}>{value}</span>

@@ -1,0 +1,40 @@
+---
+import { nav, site } from '../data/site';
+import { legal } from '../data/legal';
+import Field from './Field.astro';
+const year = new Date().getFullYear();
+const naam = Astro.url.pathname.startsWith('/datenschutz') ? legal.inhaberKurz : legal.inhaber;
+---
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div>
+      <h2>Navigation</h2>
+      <ul>
+        <li><a href="/">Start</a></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>Kontakt</h2>
+      <!-- Adresgegevens uit src/data/legal.ts (dezelfde als in het Impressum). -->
+      <address>
+        <span>{legal.firma}</span>
+        <Field value={naam} />
+        <Field value={legal.strasse} />
+        <Field value={legal.ort} />
+        {legal.telefon && <span>Telefon: <a href={`tel:${legal.telefon.replace(/\s/g, '')}`}>{legal.telefon}</a></span>}
+        <span>E-Mail: <Field value={legal.email} /></span>
+      </address>
+    </div>
+    {site.socials.length > 0 && (
+      <div>
+        <h2>Folgen</h2>
+        <ul>{site.socials.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+    )}
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© {year} {site.name}</span>
+    <span class="footer__legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>

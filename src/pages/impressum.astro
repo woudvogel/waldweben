@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import { legal } from '../data/legal';
+import { site } from '../data/site';
+import { usesUnsplash } from '../data/images';
+---
+<Base title="Impressum" description={`Impressum und Anbieterkennzeichnung von ${site.name}.`}>
+  <section class="section legal">
+    <div class="wrap">
+      <h1 class="legal__title">Impressum</h1>
+
+      <div class="legal__body">
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <address class="legal__address">
+          <Field value={legal.firma} /><br />
+          <Field value={legal.rechtsform} /><br />
+          Inhaber: <Field value={legal.inhaber} /><br />
+          <Field value={legal.strasse} /><br />
+          <Field value={legal.ort} /><br />
+          <Field value={legal.land} />
+        </address>
+
+        <h3>Kontakt</h3>
+        <p>
+          Telefon: <Field value={legal.telefon} /><br />
+          E-Mail: <Field value={legal.email} />
+        </p>
+
+        {legal.register && (
+          <>
+            <h3>Registereintrag</h3>
+            <p><Field value={legal.register} /></p>
+          </>
+        )}
+
+        {legal.ustId && (
+          <>
+            <h3>Umsatzsteuer-Identifikationsnummer</h3>
+            <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz bzw. Art. 214 MwSt-Systemrichtlinie: <Field value={legal.ustId} /></p>
+          </>
+        )}
+
+        <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <p>
+          <Field value={legal.inhaber} /><br />
+          <Field value={legal.strasse} />, <Field value={legal.ort} />, <Field value={legal.land} />
+        </p>
+
+        <h2>Verbraucherstreitbeilegung</h2>
+        <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+        <h2>Haftung für Inhalte</h2>
+        <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir jedoch keine Gewähr. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Bei Bekanntwerden von Rechtsverletzungen werden wir die betreffenden Inhalte umgehend entfernen.</p>
+
+        <h2>Haftung für Links</h2>
+        <p>Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Zum Zeitpunkt der Verlinkung waren keine rechtswidrigen Inhalte erkennbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+
+        <h2>Urheberrecht</h2>
+        <p>Die auf dieser Website erstellten Inhalte und Werke, insbesondere Fotografien und Texte, unterliegen dem Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der vorherigen schriftlichen Zustimmung von {site.name}.</p>
+
+        {usesUnsplash && (
+          <>
+            <h3>Bildnachweis</h3>
+            <p>Einige Fotos auf dieser Website stammen von <a href="https://unsplash.com" rel="noopener">Unsplash</a> und werden unter der Unsplash-Lizenz verwendet.</p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

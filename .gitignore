@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+
+# Impeccable engine (wordt per platform gedownload)
+.claude/skills/impeccable/scripts/bin/
+.claude/settings.local.json
+.wrangler/
