@@ -8,6 +8,13 @@ export const site = {
   description:
     'Waldweben ist ein Ferienhaus am Dorfrand, mitten in der Natur des Harzes. Mit großem Garten, Feuerstelle, holzbeheiztem Hot Tub und Sauna.',
 
+  /**
+   * Vindbaarheid in zoekmachines. Voorlopig UIT: de site is alleen via een link
+   * te bereiken (Peter, 12-12-2026). Later aanzetten? Zet dit op true EN haal de
+   * X-Robots-Tag-regel weg uit public/_headers.
+   */
+  vindbaar: false,
+
   // Het contactformulier mailt naar dit adres. Verander je het, verifieer het
   // nieuwe adres dan eerst in Cloudflare (Email Routing → Destination addresses).
   email: '[E-Mail-Adresse]',

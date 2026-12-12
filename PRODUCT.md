@@ -22,6 +22,7 @@ Stellen en gezinnen. Gasten komen via netwerkrelaties (Peter, 12-12-2026), niet 
 - Ligt in de Harz. De dorpsnaam komt niet op de site.
 - Boeken via een aanvraag op de site (contactformulier). Geen boekingsplatform.
 - Domein: waldweben.com.
+- Voorlopig niet vindbaar in zoekmachines, alleen via een link (noindex). Mogelijk later wel.
 - Foto's levert Peter later aan.
 
 ## Uitstraling
@@ -34,4 +35,4 @@ Luxe, maar vooral genieten en welbehagen.
 - Geen cookies, geen analytics, lettertypen lokaal.
 
 ## Nog in te vullen
-Vindbaarheid in Google, aantal gasten en kamers, prijzen, logo en kleuren.
+Aantal gasten en kamers, prijzen, logo en kleuren.

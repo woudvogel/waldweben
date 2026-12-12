@@ -1,2 +1,7 @@
+# Niet vindbaar in zoekmachines (zie `vindbaar` in src/data/site.ts).
+# Later vindbaar maken: deze twee regels weghalen.
+/*
+  X-Robots-Tag: noindex, nofollow
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
