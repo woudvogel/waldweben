@@ -15,6 +15,9 @@ Waldweben is een luxe vakantiehuis aan de rand van een dorp, midden in de natuur
 - Grote tuin met een vaste zitkring en vuurschaal.
 - Paviljoen met houtgestookte hottub, sauna en een overdekt maar open relaxgedeelte.
 
+## Users
+Stellen en gezinnen. Gasten komen via netwerkrelaties (Peter, 12-12-2026), niet via een groot boekingsplatform.
+
 ## Uitstraling
 Luxe, maar vooral genieten en welbehagen.
 
@@ -25,4 +28,4 @@ Luxe, maar vooral genieten en welbehagen.
 - Geen cookies, geen analytics, lettertypen lokaal.
 
 ## Nog in te vullen
-Doelgroep, aantal gasten en kamers, ligging (dorp), boeken (eigen aanvraag of platform), prijzen, beeldmateriaal, logo en kleuren, domein.
+Aantal gasten en kamers, ligging (dorp), boeken (eigen aanvraag of platform), prijzen, beeldmateriaal, logo en kleuren, domein.
