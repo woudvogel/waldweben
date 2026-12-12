@@ -12,6 +12,7 @@ export const site = {
   // nieuwe adres dan eerst in Cloudflare (Email Routing → Destination addresses).
   email: '[E-Mail-Adresse]',
   phone: '',
+  // Dorpsnaam bewust niet op de site (Peter, 12-12-2026).
   location: 'Harz, Deutschland',
   // Social media: leeg = kolom 'Folgen' in de footer verdwijnt.
   socials: [] as { label: string; href: string }[],

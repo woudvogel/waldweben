@@ -18,6 +18,12 @@ Waldweben is een luxe vakantiehuis aan de rand van een dorp, midden in de natuur
 ## Users
 Stellen en gezinnen. Gasten komen via netwerkrelaties (Peter, 12-12-2026), niet via een groot boekingsplatform.
 
+## Ligging en boeken
+- Ligt in de Harz. De dorpsnaam komt niet op de site.
+- Boeken via een aanvraag op de site (contactformulier). Geen boekingsplatform.
+- Domein: waldweben.com.
+- Foto's levert Peter later aan.
+
 ## Uitstraling
 Luxe, maar vooral genieten en welbehagen.
 
@@ -28,4 +34,4 @@ Luxe, maar vooral genieten en welbehagen.
 - Geen cookies, geen analytics, lettertypen lokaal.
 
 ## Nog in te vullen
-Aantal gasten en kamers, ligging (dorp), boeken (eigen aanvraag of platform), prijzen, beeldmateriaal, logo en kleuren, domein.
+Vindbaarheid in Google, aantal gasten en kamers, prijzen, logo en kleuren.

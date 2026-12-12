@@ -5,6 +5,8 @@ import { site } from './site';
  * ------------------------------------------------------------------
  * Alles tussen [vierkante haken] is nog een placeholder en wordt op de
  * site gemarkeerd weergegeven. Beide pagina's halen alles uit dit bestand.
+ * Let op: het Impressum moet een postadres bevatten. Dat mag het adres van
+ * de eigenaar zijn; het huis zelf (Braunlage) wordt bewust niet genoemd.
  * Laat een optioneel veld leeg ('') als het niet van toepassing is.
  */
 export const legal = {
@@ -22,8 +24,8 @@ export const legal = {
   register: '',
   ustId: '',
 
-  /** Bevoegde toezichthouder (hangt af van de deelstaat: Niedersachsen of Sachsen-Anhalt) */
-  aufsicht: '[Zuständige Datenschutz-Aufsichtsbehörde]',
+  /** Bevoegde toezichthouder (Niedersachsen). Klopt dat niet met het adres hierboven, pas het dan aan. */
+  aufsicht: 'Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover',
 
   stand: 'Dezember 2026',
 };

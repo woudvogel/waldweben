@@ -17,8 +17,7 @@
 import { site } from '../src/data/site';
 
 /** Afzender van de formuliermails. Moet op een domein met Email Routing staan. */
-// TODO: domein invullen zodra het bekend is.
-const AFZENDER = { email: 'formular@waldweben.de', name: 'Waldweben Website' };
+const AFZENDER = { email: 'formular@waldweben.com', name: 'Waldweben Website' };
 
 /** Minimale typen voor de bindings (geen extra pakket nodig). */
 type Adres = string | { email: string; name?: string };

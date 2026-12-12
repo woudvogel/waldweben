@@ -36,6 +36,5 @@ Eenmalig nodig in het Cloudflare-dashboard:
 
 ### Nog in te vullen
 
-- Domein (`astro.config.mjs`, `worker/index.ts`)
 - Contactgegevens in `src/data/site.ts` en `src/data/legal.ts` (alles tussen [haken])
 - Ontwerp, teksten en beelden (stap 2 en 3 van het plan)
