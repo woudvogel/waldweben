@@ -73,7 +73,7 @@ p { margin: 0; text-wrap: pretty; }
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 1.1rem var(--gutter);
 }
-.site-header--over { position: absolute; inset: 0 0 auto; color: var(--licht); }
+.site-header--over { position: absolute; inset: 0 0 auto; color: var(--licht); text-shadow: 0 1px 12px rgb(10 30 40 / .55); }
 .brand { font-weight: 800; font-stretch: 125%; font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
 .nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; align-items: center; justify-content: flex-end; }
 .nav__link:not(.btn) { text-decoration: none; font-weight: 500; }
@@ -94,8 +94,8 @@ p { margin: 0; text-wrap: pretty; }
 .scene__stage {
   position: absolute; inset: 0; overflow: hidden;
   container-type: size;
-  /* schaal van het 2400×1400-landschap (object-fit: cover, onderkant vast) */
-  --s: max(100cqw / 2400, 100cqh / 1400);
+  /* schaal van het beeld (object-fit: cover); --bw/--bh/--ay komen uit heroScene */
+  --s: max(100cqw / var(--bw), 100cqh / var(--bh));
 }
 .scene__sky, .scene__layer { position: absolute; inset: 0; will-change: translate; }
 .scene__sky {
@@ -104,18 +104,18 @@ p { margin: 0; text-wrap: pretty; }
     radial-gradient(60% 45% at 50% 62%, rgb(240 196 150 / .55), transparent 70%),
     linear-gradient(#1f3440 0%, #3d5862 45%, #8fa3a2 72%, #c9b79c 100%);
 }
-.scene__layer { top: 0; bottom: auto; left: -3%; width: 106%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.scene__layer { top: 0; bottom: auto; left: -3%; width: 106%; max-width: none; height: 100%; object-fit: cover; object-position: var(--objpos); }
 .scene__word {
   /* --breedte: breedte van het woord in em, zodat het altijd past */
   --breedte: 6.5;
   --fs: min(calc(var(--s) * 330), calc(76cqw / var(--breedte)));
   position: absolute; z-index: 2; left: 0; right: 0;
-  bottom: calc(var(--s) * 475 - var(--fs) * 0.30);
+  top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 0.7);
   margin: 0; text-align: center;
   font-family: 'Great Vibes', 'Snell Roundhand', cursive;
   white-space: nowrap; word-spacing: .12em;
   font-weight: 400;
-  font-size: var(--fs); line-height: 1; letter-spacing: -0.01em; color: #f4efe4;
+  font-size: var(--fs); line-height: 1; letter-spacing: -0.01em; color: var(--woordkleur);
   text-shadow: 0 .02em .12em rgb(12 30 34 / .25);
   will-change: translate;
 }
@@ -126,6 +126,13 @@ p { margin: 0; text-wrap: pretty; }
 @keyframes opstijgen {
   from { transform: translateY(55%); }
   to { transform: none; }
+}
+.scene--foto { background: #3d5a2a; }
+.scene--foto .scene__word { text-shadow: 0 0 .25em rgb(255 255 255 / .35); }
+/* donkere zoom onderaan zodat ondertitel en formulier leesbaar blijven op de foto */
+.scene--foto .scene__stage::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 45%; z-index: 5; pointer-events: none;
+  background: linear-gradient(transparent, rgb(12 24 16 / .7));
 }
 .scene__bar {
   position: absolute; z-index: 6; left: 0; right: 0; bottom: 0;
@@ -150,8 +157,14 @@ p { margin: 0; text-wrap: pretty; }
 .quick__field input:focus { outline: none; border-bottom-color: var(--glut-hell); }
 @media (max-width: 640px) {
   .scene { background: #112521; }
-  .scene__stage { bottom: 15.5rem; }
-  .scene__word { --fs: min(calc(var(--s) * 330), calc(88cqw / var(--breedte))); }
+  .scene:not(.scene--foto) .scene__stage { bottom: 15.5rem; }
+  .scene--foto .scene__stage::after { height: 60%; background: linear-gradient(transparent, rgb(12 24 16 / .85) 55%); }
+  /* op smalle schermen 'Haus' boven 'Waldweben', zodat de letters groot blijven */
+  .scene__word {
+    --breedte: 4.3; --fs: min(calc(var(--s) * 330), calc(86cqw / var(--breedte)));
+    white-space: normal; line-height: .82;
+    top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 1.58);
+  }
   .quick { width: 100%; border-radius: 1.2rem; }
   .quick__field { flex: 1 1 8rem; }
   .quick .btn { width: 100%; }

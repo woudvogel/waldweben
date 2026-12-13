@@ -2,26 +2,21 @@
 /**
  * Gelaagde hero: lucht, verre bergkam, het woord WALDWEBEN, en daarvoor
  * drie lagen bos. De tekst staat dus ACHTER de bomen en VOOR de bergen.
- * De lagen zijn nu getekende placeholders (public/images/hero/*.svg);
- * later vervangen door Peters eigen foto, uitgesneden in dezelfde lagen.
- * Alle lagen delen één coördinatenstelsel van 2400×1400 (onderkant vast),
- * zodat het woord op elk scherm even ver achter de boomtoppen zakt.
+ * Welke lagen en waar het woord staat: zie heroScene in src/data/images.ts.
+ * Alle lagen delen één coördinatenstelsel (de beeldpixels), zodat het woord
+ * op elk scherm even ver achter de boomtoppen zakt.
  */
 import Arrow from './Arrow.astro';
 import { site } from '../data/site';
+import { heroScene as sc } from '../data/images';
 
-const layers = [
-  { src: '/images/hero/ver.svg', depth: 0.15, z: 1 },
-  { src: '/images/hero/midden.svg', depth: 0.45, z: 3 },
-  { src: '/images/hero/dichtbij.svg', depth: 0.7, z: 4 },
-  { src: '/images/hero/voor.svg', depth: 1, z: 5 },
-];
+const vars = `--bw:${sc.breedte};--bh:${sc.hoogte};--ay:${sc.anker === 'onder' ? 1 : 0};--wy:${sc.woordY};--woordkleur:${sc.kleur};--objpos:50% ${sc.anker === 'onder' ? '100%' : '0%'}`;
 ---
-<section class="scene" data-scene aria-labelledby="scene-title">
+<section class:list={['scene', { 'scene--foto': sc.foto }]} data-scene aria-labelledby="scene-title" style={vars}>
   <div class="scene__stage">
-    <div class="scene__sky" data-depth="0.05" aria-hidden="true"></div>
-    {layers.map((l) => (
-      <img class="scene__layer" src={l.src} alt="" data-depth={l.depth} style={`z-index:${l.z}`} decoding="async" fetchpriority="high" />
+    {!sc.foto && <div class="scene__sky" data-depth="0.05" aria-hidden="true"></div>}
+    {sc.lagen.map((l) => (
+      <img class="scene__layer" src={l.src} alt="" data-depth={l.diepte} style={`z-index:${l.z}`} decoding="async" fetchpriority="high" />
     ))}
     <h1 class="scene__word" id="scene-title" data-depth="0.3"><span>{site.titel}</span></h1>
   </div>
