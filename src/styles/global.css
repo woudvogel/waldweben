@@ -100,9 +100,12 @@ p { margin: 0; text-wrap: pretty; }
 .scene__stage {
   position: absolute; inset: 0; overflow: hidden;
   container-type: size;
-  /* schaal van het beeld (object-fit: cover); --bw/--bh/--ay komen uit heroScene */
+  /* schaal van het beeld (object-fit: cover); --bw/--bh/--ay komen uit heroScenes */
   --s: max(100cqw / var(--bw), 100cqh / var(--bh));
+  /* afwisselende beelden: alleen het actieve is zichtbaar, met een trage overgang */
+  opacity: 0; transition: opacity 2.4s ease-in-out;
 }
+.scene__stage[data-actief] { opacity: 1; }
 .scene__sky, .scene__layer { position: absolute; inset: 0; will-change: translate; }
 .scene__sky {
   inset: -12% -4% 0;
@@ -137,7 +140,7 @@ p { margin: 0; text-wrap: pretty; }
 .scene--foto { background: #2f4a24; }
 .scene--foto .scene__word {
   /* zachte lichte gloed, zodat de dunne letters los komen van wolken en lucht */
-  text-shadow: 0 0 .4em rgb(255 255 255 / .55), 0 0 .12em rgb(255 255 255 / .5);
+  text-shadow: 0 0 .4em rgb(var(--woordgloed) / .55), 0 0 .12em rgb(var(--woordgloed) / .5);
 }
 /* donkere zoom onderaan zodat ondertitel en formulier leesbaar blijven op de foto */
 .scene--foto .scene__stage::after {

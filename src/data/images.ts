@@ -42,19 +42,22 @@ export const usesUnsplash = Object.values(images).some((p) => p.placeholder);
  * GELAAGDE HERO
  * Elke laag is een beeld van dezelfde afmeting (breedte × hoogte), op elkaar
  * gelegd. Het woord staat tussen de lagen in, op `woord` (tekst-z-index 2).
- * - anker: 'boven' = beeld bovenaan vast (lucht blijft zichtbaar), 'onder' = onderkant vast
+ * - anker: welk deel van het beeld zichtbaar blijft als het moet worden bijgesneden:
+ *   0 = bovenkant vast (lucht blijft zichtbaar), 1 = onderkant vast, daartussen naar verhouding
  * - woordY: hoogte in beeldpixels waar de onderkant van de letters ongeveer ligt
  * - diepte: 0 = staat stil, 1 = beweegt het meest bij scrollen/muis
  */
 export type SceneLaag = { src: string; diepte: number; z: number };
 export type Scene = {
-  breedte: number; hoogte: number; anker: 'boven' | 'onder'; woordY: number;
+  breedte: number; hoogte: number; anker: number; woordY: number;
   kleur: string; lagen: SceneLaag[]; foto: boolean;
+  /** kleur van de zachte gloed rond de letters (standaard wit; donker bij een donkere lucht) */
+  gloed?: string; // als 'r g b'
 };
 
 /** Peters foto (zomerweide met vingerhoedskruid), uitgesneden: lucht | woord | land */
 export const fotoScene: Scene = {
-  breedte: 2048, hoogte: 1536, anker: 'boven', woordY: 470, kleur: '#33383b', foto: true,
+  breedte: 2048, hoogte: 1536, anker: 0, woordY: 470, kleur: '#33383b', foto: true,
   lagen: [
     { src: '/images/hero/weide.webp', diepte: 0.1, z: 1 },
     { src: '/images/hero/weide-land.webp', diepte: 0.35, z: 3 },
@@ -63,7 +66,7 @@ export const fotoScene: Scene = {
 
 /** Getekende placeholder (blauw uur), bewaard als reserve */
 export const tekenScene: Scene = {
-  breedte: 2400, hoogte: 1400, anker: 'onder', woordY: 925, kleur: '#f4efe4', foto: false,
+  breedte: 2400, hoogte: 1400, anker: 1, woordY: 925, kleur: '#f4efe4', foto: false,
   lagen: [
     { src: '/images/hero/ver.svg', diepte: 0.15, z: 1 },
     { src: '/images/hero/midden.svg', diepte: 0.45, z: 3 },
@@ -72,4 +75,23 @@ export const tekenScene: Scene = {
   ],
 };
 
-export const heroScene = fotoScene;
+/** Peters tweede foto (tuin met trap naar het huis, staand), uitgesneden: lucht | woord | land */
+export const huisScene: Scene = {
+  breedte: 1536, hoogte: 2048, anker: 0.05, woordY: 470, kleur: '#33383b', foto: true,
+  lagen: [
+    { src: '/images/hero/huis.webp', diepte: 0.1, z: 1 },
+    { src: '/images/hero/huis-land.webp', diepte: 0.35, z: 3 },
+  ],
+};
+
+/** Peters derde foto (winternacht, verlicht huis tussen de sparren), uitgesneden: lucht | woord | land */
+export const nachtScene: Scene = {
+  breedte: 1536, hoogte: 2048, anker: 0.2, woordY: 600, kleur: '#f4efe4', gloed: '8 14 40', foto: true,
+  lagen: [
+    { src: '/images/hero/nacht.webp', diepte: 0.1, z: 1 },
+    { src: '/images/hero/nacht-land.webp', diepte: 0.35, z: 3 },
+  ],
+};
+
+/** Beelden in de hero; bij meer dan één wisselen ze elkaar af (zachte overgang). */
+export const heroScenes: Scene[] = [fotoScene, huisScene, nachtScene];
