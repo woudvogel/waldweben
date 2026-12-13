@@ -61,8 +61,8 @@ p { margin: 0; text-wrap: pretty; }
 }
 .btn:hover { background: var(--moos); }
 .btn:active { translate: 0 1px; }
-.btn--glut { background: var(--glut); color: #fff; }
-.btn--glut:hover { background: #63307a; }
+.btn--glut { background: var(--spar); color: #fff; }
+.btn--glut:hover { background: var(--moos); }
 .btn svg, .link svg { width: 1.1em; height: 1.1em; transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
 .btn:hover svg, .link:hover svg { translate: .2em 0; }
 .btn:disabled { opacity: .6; cursor: progress; }
@@ -81,7 +81,8 @@ p { margin: 0; text-wrap: pretty; }
 .nav__link:not(.btn):hover { text-decoration: underline; }
 .nav__link[aria-current='page'] { text-decoration: underline; }
 .nav .btn { min-height: 2.5rem; padding: .45rem 1.1rem; }
-.site-header--over .nav .btn { background: var(--licht); color: var(--spar); }
+.site-header--over .nav .btn { background: var(--spar); color: var(--licht); text-shadow: none; }
+.site-header--over .nav .btn:hover { background: var(--moos); }
 @media (max-width: 640px) {
   .nav__link:not(.btn) { display: none; }
 }
@@ -129,7 +130,7 @@ p { margin: 0; text-wrap: pretty; }
   to { transform: none; }
 }
 .scene--foto { background: #2f4a24; }
-.scene--foto .scene__word { text-shadow: 0 0 .25em rgb(255 255 255 / .35); }
+.scene--foto .scene__word { text-shadow: 0 0 .3em rgb(255 255 255 / .45); }
 /* donkere zoom onderaan zodat ondertitel en formulier leesbaar blijven op de foto */
 .scene--foto .scene__stage::after {
   content: ''; position: absolute; inset: auto 0 0; height: 45%; z-index: 5; pointer-events: none;
@@ -151,7 +152,7 @@ p { margin: 0; text-wrap: pretty; }
 .quick {
   display: flex; flex-wrap: wrap; align-items: end; gap: .6rem;
   padding: .6rem; border-radius: 1.6rem;
-  background: rgb(20 38 22 / .6); backdrop-filter: blur(10px);
+  background: rgb(244 246 238 / .2); backdrop-filter: blur(12px); border: 1px solid rgb(244 246 238 / .25);
 }
 .quick__field { display: grid; gap: .1rem; padding: .2rem .9rem; font-size: .8rem; color: #c3cfca; }
 .quick__field input {
