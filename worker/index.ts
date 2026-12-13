@@ -7,16 +7,17 @@
  * contactformulier: POST /api/kontakt stuurt het bericht per e-mail naar
  * `site.formularAn` (src/data/site.ts).
  *
- * Versturen gaat via Cloudflare Email Routing (binding `MAIL`). Voorwaarden in
+ * Versturen gaat via Cloudflare Email Service (binding `MAIL`). Voorwaarden in
  * het Cloudflare-dashboard:
- *   1. Email Routing staat aan voor het domein van de site (afzenderdomein, zie AFZENDER).
+ *   1. waldweben.com is onboarded bij Email Service → Email Sending (gebruikt
+ *      cf-bounce.waldweben.com; de gewone mail via TransIP blijft ongemoeid).
  *   2. Het adres in `site.formularAn` is daar als "Destination address" toegevoegd
  *      en via de bevestigingsmail geverifieerd.
  * Verander je `site.formularAn`, verifieer dan ook het nieuwe adres in Cloudflare.
  */
 import { site } from '../src/data/site';
 
-/** Afzender van de formuliermails. Moet op een domein met Email Routing staan. */
+/** Afzender van de formuliermails. Moet op een bij Email Sending onboarded domein staan. */
 const AFZENDER = { email: 'formular@waldweben.com', name: 'Waldweben Website' };
 
 /** Minimale typen voor de bindings (geen extra pakket nodig). */
