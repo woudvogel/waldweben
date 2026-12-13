@@ -18,10 +18,9 @@ export const site = {
    */
   vindbaar: false,
 
-  // Het contactformulier mailt naar dit adres. Verander je het, verifieer het
-  // nieuwe adres dan eerst in Cloudflare (Email Routing → Destination addresses).
-  // Zelfde postvak als Werkstatt600 (bij Hostinger), Peter 12-12-2026.
-  email: 'kontakt@werkstatt600.de',
+  // Alleen zichtbaar in het Impressum (wettelijk verplicht); verder nergens op de
+  // site, tegen spam (Peter, 13-12-2026). Postvak/doorsturing bij TransIP.
+  email: 'kontakt@waldweben.com',
   // Aanvragen via het formulier gaan naar dit adres (Peter, 13-12-2026).
   // Moet in Cloudflare (Email Service → Destination addresses) geverifieerd zijn.
   formularAn: 'waldweben@hotmail.com',
