@@ -1,12 +1,13 @@
 ---
 import { nav, site } from '../data/site';
-import { legal } from '../data/legal';
-import Field from './Field.astro';
 const year = new Date().getFullYear();
-const naam = Astro.url.pathname.startsWith('/datenschutz') ? legal.inhaberKurz : legal.inhaber;
 ---
 <footer class="site-footer">
   <div class="wrap footer__grid">
+    <div>
+      <p class="footer__mark">{site.name}</p>
+      <p>{site.tagline}</p>
+    </div>
     <div>
       <h2>Navigation</h2>
       <ul>
@@ -16,15 +17,12 @@ const naam = Astro.url.pathname.startsWith('/datenschutz') ? legal.inhaberKurz :
     </div>
     <div>
       <h2>Kontakt</h2>
-      <!-- Adresgegevens uit src/data/legal.ts (dezelfde als in het Impressum). -->
-      <address>
-        <span>{legal.firma}</span>
-        <Field value={naam} />
-        <Field value={legal.strasse} />
-        <Field value={legal.ort} />
-        {legal.telefon && <span>Telefon: <a href={`tel:${legal.telefon.replace(/\s/g, '')}`}>{legal.telefon}</a></span>}
-        <span>E-Mail: <Field value={legal.email} /></span>
-      </address>
+      <!-- Bewust zonder adres: de dorpsnaam staat alleen in het Impressum. -->
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
+        <li><a href="/kontakt/">Anfrage senden</a></li>
+      </ul>
     </div>
     {site.socials.length > 0 && (
       <div>
