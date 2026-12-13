@@ -11,11 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource/ballet": "^5.3.1",
-    "@fontsource/corinthia": "^5.3.1",
     "@fontsource/great-vibes": "^5.3.1",
-    "@fontsource/petit-formal-script": "^5.3.1",
-    "@fontsource/pinyon-script": "^5.3.1",
     "astro": "^7.4.14"
   }
 }
