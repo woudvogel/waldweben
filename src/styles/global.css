@@ -77,7 +77,7 @@ p { margin: 0; text-wrap: pretty; }
   padding: 1.1rem var(--gutter);
 }
 .site-header--over { position: absolute; inset: 0 0 auto; color: var(--licht); text-shadow: 0 1px 12px rgb(10 30 40 / .55); }
-.brand { font-family: 'Great Vibes', cursive; font-size: 2.1rem; line-height: 1; text-decoration: none; }
+.brand { font-family: 'EB Garamond', Garamond, Georgia, serif; font-style: italic; font-size: 1.7rem; line-height: 1; text-decoration: none; }
 .site-header .nav { font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.2rem; }
 .site-header .nav .btn { font-family: inherit; font-weight: 500; font-stretch: normal; }
 .nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; align-items: center; justify-content: flex-end; }
