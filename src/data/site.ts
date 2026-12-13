@@ -5,6 +5,9 @@
 export const site = {
   name: 'Waldweben',
   tagline: 'Ferienhaus im Harz',
+  // Kop en ondertitel bovenaan de homepage (Peter, 13-12-2026).
+  titel: 'Haus Waldweben',
+  slogan: 'Durch Wald und Wiese, Haide und Hain',
   description:
     'Waldweben ist ein Ferienhaus am Dorfrand, mitten in der Natur des Harzes. Mit großem Garten, Feuerstelle, holzbeheiztem Hot Tub und Sauna.',
 

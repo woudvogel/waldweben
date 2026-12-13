@@ -23,11 +23,11 @@ const layers = [
     {layers.map((l) => (
       <img class="scene__layer" src={l.src} alt="" data-depth={l.depth} style={`z-index:${l.z}`} decoding="async" fetchpriority="high" />
     ))}
-    <h1 class="scene__word" id="scene-title" data-depth="0.3"><span>{site.name}</span></h1>
+    <h1 class="scene__word" id="scene-title" data-depth="0.3"><span>{site.titel}</span></h1>
   </div>
 
   <div class="scene__bar">
-    <p class="scene__lead">Ferienhaus im Harz. Wald, Feuer, Wasser, Stille.</p>
+    <p class="scene__lead">{site.slogan}</p>
     <!-- Snelle aanvraag: stuurt de data door naar /kontakt/, waar het formulier ze invult. -->
     <form class="quick" action="/kontakt/" method="get">
       <label class="quick__field">
