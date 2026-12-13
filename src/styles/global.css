@@ -103,7 +103,7 @@ p { margin: 0; text-wrap: pretty; }
   /* schaal van het beeld (object-fit: cover); --bw/--bh/--ay komen uit heroScenes */
   --s: max(100cqw / var(--bw), 100cqh / var(--bh));
   /* afwisselende beelden: alleen het actieve is zichtbaar, met een trage overgang */
-  opacity: 0; transition: opacity 1.8s ease-in-out;
+  opacity: 0; transition: opacity 1.2s ease-in-out;
 }
 .scene__stage[data-actief] { opacity: 1; }
 .scene__sky, .scene__layer { position: absolute; inset: 0; will-change: translate; }

@@ -90,7 +90,7 @@ const foto = heroScenes[0].foto;
     queue();
   }
 
-  // Afwisselende beelden: om de 5 seconden zacht naar het volgende beeld,
+  // Afwisselende beelden: om de 3 seconden zacht naar het volgende beeld,
   // pas als dat geladen is. Bij 'reduced motion' blijft het eerste beeld staan.
   const stages = [...document.querySelectorAll<HTMLElement>('[data-stage]')];
   if (stages.length > 1 && !calm) {
@@ -104,6 +104,6 @@ const foto = heroScenes[0].foto;
       stages[nu].removeAttribute('data-actief');
       stages[volgende].setAttribute('data-actief', '');
       nu = volgende;
-    }, 5000);
+    }, 3000);
   }
 </script>
