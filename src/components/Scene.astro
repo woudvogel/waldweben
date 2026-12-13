@@ -2,27 +2,35 @@
 /**
  * Gelaagde hero: lucht, verre bergkam, het woord WALDWEBEN, en daarvoor
  * drie lagen bos. De tekst staat dus ACHTER de bomen en VOOR de bergen.
- * Welke lagen en waar het woord staat: zie heroScene in src/data/images.ts.
+ * Welke lagen en waar het woord staat: zie heroScenes in src/data/images.ts.
  * Alle lagen delen één coördinatenstelsel (de beeldpixels), zodat het woord
  * op elk scherm even ver achter de boomtoppen zakt.
  */
 import Arrow from './Arrow.astro';
 import { site } from '../data/site';
-import { heroScene as sc } from '../data/images';
+import { heroScenes } from '../data/images';
 
 // Slogan in twee regels: alles tot en met de komma, dan de rest.
 const [regel1, regel2] = site.slogan.split(/(?<=,)\s+/);
 
-const vars = `--bw:${sc.breedte};--bh:${sc.hoogte};--ay:${sc.anker === 'onder' ? 1 : 0};--wy:${sc.woordY};--woordkleur:${sc.kleur};--objpos:50% ${sc.anker === 'onder' ? '100%' : '0%'}`;
+const vars = (sc: (typeof heroScenes)[number]) =>
+  `--bw:${sc.breedte};--bh:${sc.hoogte};--ay:${sc.anker};--wy:${sc.woordY};--woordkleur:${sc.kleur};--woordgloed:${sc.gloed ?? '255 255 255'};--objpos:50% ${sc.anker * 100}%`;
+const foto = heroScenes[0].foto;
 ---
-<section class:list={['scene', { 'scene--foto': sc.foto }]} data-scene aria-labelledby="scene-title" style={vars}>
-  <div class="scene__stage">
-    {!sc.foto && <div class="scene__sky" data-depth="0.05" aria-hidden="true"></div>}
-    {sc.lagen.map((l) => (
-      <img class="scene__layer" src={l.src} alt="" data-depth={l.diepte} style={`z-index:${l.z}`} decoding="async" fetchpriority="high" />
-    ))}
-    <h1 class="scene__word" id="scene-title" data-depth="0.3"><span class="sr-only">{site.name}: </span><span>“{regel1}<br />{regel2}”</span></h1>
-  </div>
+<section class:list={['scene', { 'scene--foto': foto }]} data-scene aria-labelledby="scene-title">
+  {heroScenes.map((sc, i) => (
+    <div class="scene__stage" style={vars(sc)} data-stage data-actief={i === 0 ? '' : undefined} aria-hidden={i > 0 ? 'true' : undefined}>
+      {!sc.foto && <div class="scene__sky" data-depth="0.05" aria-hidden="true"></div>}
+      {sc.lagen.map((l) => (
+        <img class="scene__layer" src={l.src} alt="" data-depth={l.diepte} style={`z-index:${l.z}`} decoding="async" fetchpriority={i === 0 ? 'high' : 'low'} />
+      ))}
+      {i === 0 ? (
+        <h1 class="scene__word" id="scene-title" data-depth="0.3"><span class="sr-only">{site.name}: </span><span>“{regel1}<br />{regel2}”</span></h1>
+      ) : (
+        <p class="scene__word" data-depth="0.3"><span>“{regel1}<br />{regel2}”</span></p>
+      )}
+    </div>
+  ))}
 
   <div class="scene__bar">
     <p class="scene__lead">{site.tagline}</p>
@@ -80,5 +88,22 @@ const vars = `--bw:${sc.breedte};--bh:${sc.hoogte};--ay:${sc.anker === 'onder' ?
     }
     sy = scrollY;
     queue();
+  }
+
+  // Afwisselende beelden: om de 3 seconden zacht naar het volgende beeld,
+  // pas als dat geladen is. Bij 'reduced motion' blijft het eerste beeld staan.
+  const stages = [...document.querySelectorAll<HTMLElement>('[data-stage]')];
+  if (stages.length > 1 && !calm) {
+    let nu = 0;
+    const klaar = (el: HTMLElement) =>
+      Promise.all([...el.querySelectorAll('img')].map((img) => img.decode().catch(() => {})));
+    setInterval(async () => {
+      if (document.hidden) return;
+      const volgende = (nu + 1) % stages.length;
+      await klaar(stages[volgende]);
+      stages[nu].removeAttribute('data-actief');
+      stages[volgende].setAttribute('data-actief', '');
+      nu = volgende;
+    }, 3000);
   }
 </script>

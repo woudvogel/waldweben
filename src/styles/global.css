@@ -5,7 +5,7 @@
  * zwaar voor koppen, normaal voor lopende tekst.
  */
 @import '@fontsource-variable/archivo/standard.css';
-@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/corinthia/latin-400.css';
 @import '@fontsource/eb-garamond/latin-400-italic.css';
 @import '@fontsource/eb-garamond/latin-400.css';
 @import '@fontsource/eb-garamond/latin-500.css';
@@ -100,9 +100,12 @@ p { margin: 0; text-wrap: pretty; }
 .scene__stage {
   position: absolute; inset: 0; overflow: hidden;
   container-type: size;
-  /* schaal van het beeld (object-fit: cover); --bw/--bh/--ay komen uit heroScene */
+  /* schaal van het beeld (object-fit: cover); --bw/--bh/--ay komen uit heroScenes */
   --s: max(100cqw / var(--bw), 100cqh / var(--bh));
+  /* afwisselende beelden: alleen het actieve is zichtbaar, met een trage overgang */
+  opacity: 0; transition: opacity 1.2s ease-in-out;
 }
+.scene__stage[data-actief] { opacity: 1; }
 .scene__sky, .scene__layer { position: absolute; inset: 0; will-change: translate; }
 .scene__sky {
   inset: -12% -4% 0;
@@ -113,13 +116,13 @@ p { margin: 0; text-wrap: pretty; }
 .scene__layer { top: 0; bottom: auto; left: -3%; width: 106%; max-width: none; height: 100%; object-fit: cover; object-position: var(--objpos); }
 .scene__word {
   /* --breedte: breedte van het woord in em, zodat het altijd past */
-  --breedte: 9.15;
+  --breedte: 7.5;
   --fs: min(calc(var(--s) * 190), calc(62cqw / var(--breedte)));
   position: absolute; z-index: 2; left: 0; right: 0;
   /* twee regels: de onderste regel zakt achter de boomkruinen */
-  top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 1.62);
+  top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 1.6);
   margin: 0; text-align: center;
-  font-family: 'Great Vibes', 'Snell Roundhand', cursive;
+  font-family: 'Corinthia', 'Snell Roundhand', cursive;
   white-space: nowrap; word-spacing: .12em;
   font-weight: 400;
   font-size: var(--fs); line-height: .92; letter-spacing: -0.01em; color: var(--woordkleur);
@@ -136,9 +139,8 @@ p { margin: 0; text-wrap: pretty; }
 }
 .scene--foto { background: #2f4a24; }
 .scene--foto .scene__word {
-  /* witte rand rond de letters (rand achter de vulling) */
-  -webkit-text-stroke: .045em #fff; paint-order: stroke fill;
-  text-shadow: 0 0 .25em rgb(255 255 255 / .35);
+  /* zachte lichte gloed, zodat de dunne letters los komen van wolken en lucht */
+  text-shadow: 0 0 .4em rgb(var(--woordgloed) / .55), 0 0 .12em rgb(var(--woordgloed) / .5);
 }
 /* donkere zoom onderaan zodat ondertitel en formulier leesbaar blijven op de foto */
 .scene--foto .scene__stage::after {
@@ -260,7 +262,7 @@ p { margin: 0; text-wrap: pretty; }
 .site-footer h2 { font-size: .95rem; font-stretch: 100%; color: var(--licht); margin-bottom: .75rem; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
 .site-footer address { font-style: normal; display: grid; gap: .2rem; }
-.footer__mark { font-family: 'Great Vibes', cursive; color: var(--licht); font-size: clamp(2.4rem, 4vw, 3rem); line-height: 1; margin-bottom: .3rem; }
+.footer__mark { font-family: 'Corinthia', cursive; color: var(--licht); font-size: clamp(2.4rem, 4vw, 3rem); line-height: 1; margin-bottom: .3rem; }
 .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid rgb(237 241 237 / .16); font-size: .9rem; }
 .footer__legal { display: flex; gap: 1.25rem; }
