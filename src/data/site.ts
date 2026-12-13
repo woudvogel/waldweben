@@ -22,6 +22,9 @@ export const site = {
   // nieuwe adres dan eerst in Cloudflare (Email Routing → Destination addresses).
   // Zelfde postvak als Werkstatt600 (bij Hostinger), Peter 12-12-2026.
   email: 'kontakt@werkstatt600.de',
+  // Aanvragen via het formulier gaan naar dit adres (Peter, 13-12-2026).
+  // Moet in Cloudflare (Email Service → Destination addresses) geverifieerd zijn.
+  formularAn: 'waldweben@hotmail.com',
   phone: '+49 1575 4731473',
   // Dorpsnaam bewust niet op de site (Peter, 12-12-2026).
   location: 'Harz, Deutschland',
