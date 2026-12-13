@@ -26,13 +26,12 @@ Zet foto's in `public/images/` en gebruik in `src/data/images.ts` `local('/image
 
 ### Contactformulier
 
-Het formulier op `/kontakt/` post naar `/api/kontakt`. Dat wordt afgehandeld door een kleine Cloudflare Worker (`worker/index.ts`), die het bericht via Cloudflare Email Routing mailt naar `email` in `src/data/site.ts`.
+Het formulier op `/kontakt/` post naar `/api/kontakt`. Dat wordt afgehandeld door een kleine Cloudflare Worker (`worker/index.ts`), die het bericht via Cloudflare Email Service mailt naar `formularAn` in `src/data/site.ts`.
 
 Eenmalig nodig in het Cloudflare-dashboard:
 
-1. Domein → **Email** → **Email Routing** aanzetten (Cloudflare voegt zelf de DNS-records toe).
-2. Bij **Destination addresses** het adres uit `site.email` toevoegen en bevestigen.
-3. In `worker/index.ts` staat de afzender (`formular@<domein>`); die moet op hetzelfde domein staan.
+1. **Compute** → **Email Service** → **Email Sending** → **Onboard Domain** → `waldweben.com`. Cloudflare zet records op `cf-bounce.waldweben.com`; de gewone mail (MX bij TransIP) blijft ongemoeid.
+2. Bij **Destination addresses** het adres uit `site.formularAn` toevoegen en bevestigen.
 
 ### Nog in te vullen
 

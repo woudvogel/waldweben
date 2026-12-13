@@ -5,18 +5,19 @@
  * die bestanden). Alleen verzoeken naar /api/* komen hier binnen (zie
  * `run_worker_first` in wrangler.jsonc). Op dit moment is dat alleen het
  * contactformulier: POST /api/kontakt stuurt het bericht per e-mail naar
- * `site.email` (src/data/site.ts).
+ * `site.formularAn` (src/data/site.ts).
  *
- * Versturen gaat via Cloudflare Email Routing (binding `MAIL`). Voorwaarden in
+ * Versturen gaat via Cloudflare Email Service (binding `MAIL`). Voorwaarden in
  * het Cloudflare-dashboard:
- *   1. Email Routing staat aan voor het domein van de site (afzenderdomein, zie AFZENDER).
- *   2. Het adres in `site.email` is daar als "Destination address" toegevoegd
+ *   1. waldweben.com is onboarded bij Email Service → Email Sending (gebruikt
+ *      cf-bounce.waldweben.com; de gewone mail via TransIP blijft ongemoeid).
+ *   2. Het adres in `site.formularAn` is daar als "Destination address" toegevoegd
  *      en via de bevestigingsmail geverifieerd.
- * Verander je `site.email`, verifieer dan ook het nieuwe adres in Cloudflare.
+ * Verander je `site.formularAn`, verifieer dan ook het nieuwe adres in Cloudflare.
  */
 import { site } from '../src/data/site';
 
-/** Afzender van de formuliermails. Moet op een domein met Email Routing staan. */
+/** Afzender van de formuliermails. Moet op een bij Email Sending onboarded domein staan. */
 const AFZENDER = { email: 'formular@waldweben.com', name: 'Waldweben Website' };
 
 /** Minimale typen voor de bindings (geen extra pakket nodig). */
@@ -104,7 +105,7 @@ async function kontakt(request: Request, env: Env, url: URL): Promise<Response> 
 
   try {
     await env.MAIL.send({
-      to: site.email,
+      to: site.formularAn,
       from: AFZENDER,
       replyTo: { email, name },
       subject: onderwerp,
