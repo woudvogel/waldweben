@@ -10,6 +10,9 @@ import Arrow from './Arrow.astro';
 import { site } from '../data/site';
 import { heroScene as sc } from '../data/images';
 
+// Slogan in twee regels: alles tot en met de komma, dan de rest.
+const [regel1, regel2] = site.slogan.split(/(?<=,)\s+/);
+
 const vars = `--bw:${sc.breedte};--bh:${sc.hoogte};--ay:${sc.anker === 'onder' ? 1 : 0};--wy:${sc.woordY};--woordkleur:${sc.kleur};--objpos:50% ${sc.anker === 'onder' ? '100%' : '0%'}`;
 ---
 <section class:list={['scene', { 'scene--foto': sc.foto }]} data-scene aria-labelledby="scene-title" style={vars}>
@@ -18,11 +21,11 @@ const vars = `--bw:${sc.breedte};--bh:${sc.hoogte};--ay:${sc.anker === 'onder' ?
     {sc.lagen.map((l) => (
       <img class="scene__layer" src={l.src} alt="" data-depth={l.diepte} style={`z-index:${l.z}`} decoding="async" fetchpriority="high" />
     ))}
-    <h1 class="scene__word" id="scene-title" data-depth="0.3"><span>{site.titel}</span></h1>
+    <h1 class="scene__word" id="scene-title" data-depth="0.3"><span class="sr-only">{site.name}: </span><span>“{regel1}<br />{regel2}”</span></h1>
   </div>
 
   <div class="scene__bar">
-    <p class="scene__lead">“{site.slogan}”</p>
+    <p class="scene__lead">{site.tagline}</p>
     <!-- Snelle aanvraag: stuurt de data door naar /kontakt/, waar het formulier ze invult. -->
     <form class="quick" action="/kontakt/" method="get">
       <label class="quick__field">

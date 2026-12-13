@@ -113,15 +113,16 @@ p { margin: 0; text-wrap: pretty; }
 .scene__layer { top: 0; bottom: auto; left: -3%; width: 106%; max-width: none; height: 100%; object-fit: cover; object-position: var(--objpos); }
 .scene__word {
   /* --breedte: breedte van het woord in em, zodat het altijd past */
-  --breedte: 3.9;
-  --fs: min(calc(var(--s) * 330), calc(66cqw / var(--breedte)));
+  --breedte: 9.15;
+  --fs: min(calc(var(--s) * 190), calc(62cqw / var(--breedte)));
   position: absolute; z-index: 2; left: 0; right: 0;
-  top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 0.7);
+  /* twee regels: de onderste regel zakt achter de boomkruinen */
+  top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 1.62);
   margin: 0; text-align: center;
   font-family: 'Great Vibes', 'Snell Roundhand', cursive;
   white-space: nowrap; word-spacing: .12em;
   font-weight: 400;
-  font-size: var(--fs); line-height: 1; letter-spacing: -0.01em; color: var(--woordkleur);
+  font-size: var(--fs); line-height: .92; letter-spacing: -0.01em; color: var(--woordkleur);
   text-shadow: 0 .02em .12em rgb(12 30 34 / .25);
   will-change: translate;
 }
@@ -174,8 +175,8 @@ p { margin: 0; text-wrap: pretty; }
   .scene:not(.scene--foto) .scene__stage { bottom: 15.5rem; }
   .scene--foto .scene__stage::after { height: 60%; background: linear-gradient(transparent, rgb(12 24 16 / .85) 55%); }
   .scene__word {
-    --fs: min(calc(var(--s) * 330), calc(88cqw / var(--breedte)));
-    top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 0.82);
+    --fs: min(calc(var(--s) * 330), calc(90cqw / var(--breedte)));
+    top: calc((100cqh - var(--s) * var(--bh)) * var(--ay) + var(--s) * var(--wy) - var(--fs) * 2.0);
   }
   .quick { width: 100%; border-radius: 1.2rem; }
   .quick__field { flex: 1 1 8rem; }
