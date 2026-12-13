@@ -5,6 +5,8 @@
 export const site = {
   name: 'Waldweben',
   tagline: 'Ferienhaus im Harz',
+  // Slogan uit de slider van de oude homepage (WordPress-thema van Peter).
+  slogan: 'Durch Wald & Wiese, Heide & Hain',
   description:
     'Waldweben ist ein Ferienhaus am Dorfrand, mitten in der Natur des Harzes. Mit großem Garten, Feuerstelle, holzbeheiztem Hot Tub und Sauna.',
 
@@ -29,5 +31,6 @@ export const site = {
 export const nav = [
   { label: 'Das Haus', href: '/#haus' },
   { label: 'Garten & Pavillon', href: '/#garten' },
+  { label: 'Die Lage', href: '/#lage' },
   { label: 'Anfrage', href: '/kontakt/' },
 ];

@@ -1,30 +1,104 @@
 ---
-// Tijdelijke startpagina (stap 1). Ontwerp en teksten volgen in stap 2 en 3.
+// Startpagina in de opmaak van Peters WordPress-thema: hero-slider, intro,
+// galerij, garten & pavillon, lage, aanvraag. Alleen door Peter bevestigde feiten.
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Arrow from '../components/Arrow.astro';
+import { site } from '../data/site';
+import { heroSlides, galerie, images } from '../data/images';
 ---
-<Base>
-  <section class="hero">
-    <Img name="hero" eager sizes="100vw" class="hero__img" />
-    <div class="wrap hero__text">
-      <h1>Ankommen im Harz.</h1>
-      <p>Ein Ferienhaus am Dorfrand, mitten in der Natur.</p>
-      <a class="btn" href="/kontakt/">Anfrage senden <Arrow /></a>
+<Base overlay>
+  <section class="hero" aria-labelledby="hero-titel">
+    <div class:list={['hero__slides', { 'hero__slides--still': heroSlides.length === 1 }]}>
+      {heroSlides.map((key, i) => (
+        <figure style={`--i: ${i}`}><Img name={key} eager={i === 0} sizes="100vw" /></figure>
+      ))}
+    </div>
+    <div class="hero__content">
+      <h1 id="hero-titel" class="hero__title">{site.name}</h1>
+      <p class="hero__slogan">„{site.slogan}“</p>
+      <div class="hero__actions">
+        <a class="btn" href="#haus">Das Haus</a>
+        <a class="btn" href="/kontakt/">Aufenthalt anfragen</a>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="haus">
-    <div class="wrap prose">
-      <h2>Das Haus</h2>
+  <section class="section section--center">
+    <div class="wrap wrap--text reveal">
+      <p class="lead">Ein Ferienhaus am Dorfrand, mitten in der Natur des Harzes. Ein Ort zum Ankommen, Durchatmen und Genießen.</p>
+      <hr class="rule" />
+    </div>
+  </section>
+
+  <section class="section section--surface" id="haus" aria-labelledby="haus-titel">
+    <div class="wrap wrap--text section--center reveal">
+      <h2 id="haus-titel">Das Haus</h2>
       <p>Ein großzügiges Ferienhaus am Rand eines Dorfes, umgeben von Wald und Wiesen.</p>
     </div>
+    <ul class="wrap wrap--wide gallery reveal" role="list">
+      {galerie.map((key) => (
+        <li>
+          <button type="button" class="gallery__item" data-lightbox={images[key].url(2400)} aria-label={images[key].alt ? `${images[key].alt} vergrößern` : 'Bild vergrößern'}>
+            <Img name={key} sizes="(min-width: 782px) 33vw, 100vw" />
+          </button>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="section" id="garten">
-    <div class="wrap prose">
-      <h2>Garten & Pavillon</h2>
-      <p>Ein großer Garten mit fester Sitzrunde und Feuerschale. Im Pavillon warten ein holzbeheizter Hot Tub, eine Sauna und ein überdachter, offener Ruhebereich.</p>
+  <section class="section" id="garten" aria-labelledby="garten-titel">
+    <div class="wrap split reveal">
+      <h2 id="garten-titel">Garten &amp; Pavillon</h2>
+      <div>
+        <p class="lead lead--small">Draußen beginnt der eigentliche Genuss: am Feuer, im warmen Wasser, in der Sauna.</p>
+        <dl class="features">
+          <div><dt>Großer Garten</dt><dd>Mit fester Sitzrunde und Feuerschale.</dd></div>
+          <div><dt>Hot Tub</dt><dd>Holzbeheizt, im Pavillon.</dd></div>
+          <div><dt>Sauna</dt><dd>Ebenfalls im Pavillon.</dd></div>
+          <div><dt>Ruhebereich</dt><dd>Überdacht, aber offen zur Natur.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
+
+  <section class="section section--surface section--center" id="lage" aria-labelledby="lage-titel">
+    <div class="wrap wrap--text reveal">
+      <h2 id="lage-titel">Die Lage</h2>
+      <p>Im Harz, am Rand eines Dorfes. Wald und Wiesen liegen direkt vor der Tür.</p>
+    </div>
+    <div class="wrap wrap--wide reveal">
+      <Img name="lage" class="wide-image" sizes="100vw" />
+    </div>
+  </section>
+
+  <section class="section section--center" aria-labelledby="anfrage-titel">
+    <div class="wrap wrap--text reveal">
+      <h2 id="anfrage-titel">Ihr Aufenthalt</h2>
+      <p>Sie möchten bei uns übernachten? Schicken Sie uns eine Anfrage mit Ihrem Wunschzeitraum.</p>
+      <p><a class="btn" href="/kontakt/">Anfrage senden <Arrow /></a></p>
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Bildansicht">
+    <img alt="" />
+    <form method="dialog"><button class="lightbox__close" aria-label="Schließen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" fill="none" /></svg>
+    </button></form>
+  </dialog>
+
+  <script>
+    // Klik op een galerijfoto opent hem schermvullend.
+    const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+    const big = dialog.querySelector('img')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        big.src = btn.dataset.lightbox!;
+        big.alt = btn.querySelector('img')?.alt ?? '';
+        dialog.showModal();
+      });
+    });
+    // Klik naast de foto sluit ook.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  </script>
 </Base>

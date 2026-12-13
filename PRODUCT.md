@@ -27,6 +27,7 @@ Stellen en gezinnen. Gasten komen via netwerkrelaties (Peter, 12-12-2026), niet 
 
 ## Uitstraling
 Luxe, maar vooral genieten en welbehagen.
+Opmaak (Peter koos 13-12-2026 voor zijn eigen WordPress-thema i.p.v. richting A/B/C): donker en filmisch, nachtgroen #0b0d0b, ivoor #ece6da, messing #b99a68, Cormorant Garamond + Jost, schermvullende hero-slider met crossfade, galerij met lightbox, rustige reveal bij scrollen. Slogan: "Durch Wald & Wiese, Heide & Hain".
 
 ## Capabilities and Constraints
 - Astro-site, statisch, op Cloudflare Workers; contactformulier POST naar /api/kontakt (Worker + Cloudflare Email Routing).
@@ -35,4 +36,4 @@ Luxe, maar vooral genieten en welbehagen.
 - Geen cookies, geen analytics, lettertypen lokaal.
 
 ## Nog in te vullen
-Aantal gasten en kamers, prijzen, logo en kleuren.
+Aantal gasten en kamers, prijzen, logo, echte foto's.

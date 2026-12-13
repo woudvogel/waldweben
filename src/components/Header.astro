@@ -1,12 +1,13 @@
 ---
 import { nav, site } from '../data/site';
+const { overlay = false } = Astro.props as { overlay?: boolean };
 const path = Astro.url.pathname;
 ---
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--overlay': overlay }]}>
   <a href="/" class="brand">{site.name}</a>
   <nav class="nav" aria-label="Hauptmenü">
     {nav.map((item) => (
-      <a href={item.href} class:list={['nav__link', { btn: item.href === '/kontakt/' }]} aria-current={path.startsWith(item.href) && item.href !== '/' ? 'page' : undefined}>{item.label}</a>
+      <a href={item.href} class:list={['nav__link', { 'nav__link--cta': item.href === '/kontakt/' }]} aria-current={path.startsWith(item.href) && item.href !== '/' ? 'page' : undefined}>{item.label}</a>
     ))}
   </nav>
 </header>

@@ -7,6 +7,10 @@ const naam = Astro.url.pathname.startsWith('/datenschutz') ? legal.inhaberKurz :
 ---
 <footer class="site-footer">
   <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <p class="footer__name">{site.name}</p>
+      <p class="footer__slogan">{site.slogan}</p>
+    </div>
     <div>
       <h2>Navigation</h2>
       <ul>
@@ -16,12 +20,9 @@ const naam = Astro.url.pathname.startsWith('/datenschutz') ? legal.inhaberKurz :
     </div>
     <div>
       <h2>Kontakt</h2>
-      <!-- Adresgegevens uit src/data/legal.ts (dezelfde als in het Impressum). -->
+      <!-- Geen straat en plaats: de dorpsnaam staat alleen in het Impressum (Peter, 12-12-2026). -->
       <address>
-        <span>{legal.firma}</span>
         <Field value={naam} />
-        <Field value={legal.strasse} />
-        <Field value={legal.ort} />
         {legal.telefon && <span>Telefon: <a href={`tel:${legal.telefon.replace(/\s/g, '')}`}>{legal.telefon}</a></span>}
         <span>E-Mail: <Field value={legal.email} /></span>
       </address>
