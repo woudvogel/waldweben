@@ -54,7 +54,7 @@ export type Scene = {
 
 /** Peters foto (zomerweide met vingerhoedskruid), uitgesneden: lucht | woord | land */
 export const fotoScene: Scene = {
-  breedte: 2048, hoogte: 1536, anker: 'boven', woordY: 470, kleur: '#5e2a70', foto: true,
+  breedte: 2048, hoogte: 1536, anker: 'boven', woordY: 470, kleur: '#1b3121', foto: true,
   lagen: [
     { src: '/images/hero/weide.webp', diepte: 0.1, z: 1 },
     { src: '/images/hero/weide-land.webp', diepte: 0.35, z: 3 },

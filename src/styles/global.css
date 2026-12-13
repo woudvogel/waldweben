@@ -7,6 +7,8 @@
 @import '@fontsource-variable/archivo/standard.css';
 @import '@fontsource/great-vibes/latin-400.css';
 @import '@fontsource/eb-garamond/latin-400-italic.css';
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/eb-garamond/latin-500.css';
 
 :root {
   --nebel: #f1f3ea;
@@ -75,9 +77,11 @@ p { margin: 0; text-wrap: pretty; }
   padding: 1.1rem var(--gutter);
 }
 .site-header--over { position: absolute; inset: 0 0 auto; color: var(--licht); text-shadow: 0 1px 12px rgb(10 30 40 / .55); }
-.brand { font-weight: 800; font-stretch: 125%; font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.brand { font-family: 'Great Vibes', cursive; font-size: 2.1rem; line-height: 1; text-decoration: none; }
+.site-header .nav { font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.2rem; }
+.site-header .nav .btn { font-family: inherit; font-weight: 500; font-stretch: normal; }
 .nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; align-items: center; justify-content: flex-end; }
-.nav__link:not(.btn) { text-decoration: none; font-weight: 500; }
+.nav__link:not(.btn) { text-decoration: none; }
 .nav__link:not(.btn):hover { text-decoration: underline; }
 .nav__link[aria-current='page'] { text-decoration: underline; }
 .nav .btn { min-height: 2.5rem; padding: .45rem 1.1rem; }
@@ -130,7 +134,11 @@ p { margin: 0; text-wrap: pretty; }
   to { transform: none; }
 }
 .scene--foto { background: #2f4a24; }
-.scene--foto .scene__word { text-shadow: 0 0 .3em rgb(255 255 255 / .45); }
+.scene--foto .scene__word {
+  /* witte rand rond de letters (rand achter de vulling) */
+  -webkit-text-stroke: .045em #fff; paint-order: stroke fill;
+  text-shadow: 0 0 .25em rgb(255 255 255 / .35);
+}
 /* donkere zoom onderaan zodat ondertitel en formulier leesbaar blijven op de foto */
 .scene--foto .scene__stage::after {
   content: ''; position: absolute; inset: auto 0 0; height: 45%; z-index: 5; pointer-events: none;
