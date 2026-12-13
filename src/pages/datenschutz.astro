@@ -10,16 +10,16 @@ import { usesUnsplash } from '../data/images';
  *  - hosting via Cloudflare
  *  - nu nog systeemlettertypen; komen er eigen lettertypen bij, host ze lokaal (@fontsource)
  *  - zolang images.ts Unsplash-beelden bevat: foto's van images.unsplash.com
- *  - contactformulier: verstuurd via een Cloudflare Worker + Cloudflare Email Routing
- *    naar site.email (geen opslag in een database, geen externe formulierdienst)
+ *  - contactformulier: verstuurd via een Cloudflare Worker + Cloudflare Email Service
+ *    naar site.formularAn (geen opslag in een database, geen externe formulierdienst)
  *  - geen cookies, geen analytics, geen embeds
  * Verandert er iets (bijv. Cloudflare Web Analytics, een andere formulierdienst,
  * YouTube/Vimeo-embeds, eigen beelden i.p.v. Unsplash), pas dan ook deze tekst aan.
  */
 
-// Bij welke e-mailprovider staat het postvak van site.email? (sectie 6)
+// Bij welke e-mailprovider komen de formulieraanvragen binnen (site.formularAn)? (sectie 6)
 // Nieuwe provider? Voeg hem hier toe; onbekende domeinen krijgen een neutrale zin.
-const domein = site.email.split('@')[1]?.toLowerCase() ?? '';
+const domein = site.formularAn.split('@')[1]?.toLowerCase() ?? '';
 const postfach =
   ['gmail.com', 'googlemail.com'].includes(domein)
     ? { naam: 'Google (Gmail)', adres: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland', link: 'https://policies.google.com/privacy?hl=de', linkText: 'Datenschutzerklärung von Google' }

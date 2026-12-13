@@ -10,10 +10,7 @@ import { site } from '../data/site';
 
       <div class="contact">
         <div class="contact__info">
-          <div>
-            <span class="contact__label">E-Mail</span>
-            <a class="contact__big" href={`mailto:${site.email}`}>{site.email}</a>
-          </div>
+          <!-- Bewust geen e-mailadres zichtbaar (Peter, minder spam): alleen het formulier. -->
           {site.phone && (
             <div>
               <span class="contact__label">Telefon</span>
@@ -26,7 +23,7 @@ import { site } from '../data/site';
           </div>
         </div>
 
-        <!-- Het formulier wordt verstuurd naar /api/kontakt (worker/index.ts), die het per e-mail doorstuurt naar site.email. -->
+        <!-- Het formulier wordt verstuurd naar /api/kontakt (worker/index.ts), die het per e-mail doorstuurt naar site.formularAn. -->
         <form class="form" data-contact-form action="/api/kontakt" method="post">
           <div class="form__fields">
             <div class="form__row">
@@ -72,7 +69,7 @@ import { site } from '../data/site';
           </div>
           <div class="form__msg form__msg--error" id="fehler" role="alert" tabindex="-1">
             <p class="form__msg-title">Ihre Nachricht konnte nicht gesendet werden.</p>
-            <p data-error-text>Bitte versuchen Sie es in einem Moment noch einmal oder schreiben Sie uns direkt an <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+            <p data-error-text>Bitte versuchen Sie es in einem Moment noch einmal.</p>
           </div>
         </form>
       </div>

@@ -17,9 +17,8 @@ const year = new Date().getFullYear();
     </div>
     <div>
       <h2>Kontakt</h2>
-      <!-- Bewust zonder adres: de dorpsnaam staat alleen in het Impressum. -->
+      <!-- Bewust zonder adres (dorpsnaam) en zonder e-mailadres (spam): alleen het formulier. -->
       <ul>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}
         <li><a href="/kontakt/">Anfrage senden</a></li>
       </ul>
