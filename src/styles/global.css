@@ -5,6 +5,7 @@
  * zwaar voor koppen, normaal voor lopende tekst.
  */
 @import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 
 :root {
   --nebel: #e5eae6;
@@ -105,12 +106,16 @@ p { margin: 0; text-wrap: pretty; }
 }
 .scene__layer { top: 0; bottom: auto; left: -3%; width: 106%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .scene__word {
-  --fs: min(calc(var(--s) * 300), calc(100cqw / 10.4));
+  /* --breedte: breedte van het woord in em, zodat het altijd past */
+  --breedte: 5.05;
+  --fs: min(calc(var(--s) * 330), calc(76cqw / var(--breedte)));
   position: absolute; z-index: 2; left: 0; right: 0;
-  bottom: calc(var(--s) * 440 - var(--fs) * 0.2);
+  bottom: calc(var(--s) * 475 - var(--fs) * 0.24);
   margin: 0; text-align: center;
-  font-size: var(--fs); line-height: .8; font-weight: 820; font-stretch: 125%;
-  letter-spacing: -0.02em; text-transform: uppercase; color: #f1efe6;
+  font-family: 'Bodoni Moda Variable', 'Bodoni Moda', Didot, serif;
+  font-style: italic; font-weight: 500; font-variation-settings: 'opsz' 96;
+  font-size: var(--fs); line-height: 1; letter-spacing: -0.01em; color: #f4efe4;
+  text-shadow: 0 .02em .12em rgb(12 30 34 / .25);
   will-change: translate;
 }
 .scene__word span {
@@ -145,7 +150,6 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 640px) {
   .scene { background: #112521; }
   .scene__stage { bottom: 15.5rem; }
-  .scene__word { font-stretch: 82%; --fs: min(calc(var(--s) * 300), calc(100cqw / 7)); }
   .scene__lead { font-size: 1.05rem; }
   .quick { width: 100%; border-radius: 1.2rem; }
   .quick__field { flex: 1 1 8rem; }
