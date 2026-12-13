@@ -1,0 +1,86 @@
+---
+/**
+ * Gelaagde hero: lucht, verre bergkam, het woord WALDWEBEN, en daarvoor
+ * drie lagen bos. De tekst staat dus ACHTER de bomen en VOOR de bergen.
+ * De lagen zijn nu getekende placeholders (public/images/hero/*.svg);
+ * later vervangen door Peters eigen foto, uitgesneden in dezelfde lagen.
+ * Alle lagen delen één coördinatenstelsel van 2400×1400 (onderkant vast),
+ * zodat het woord op elk scherm even ver achter de boomtoppen zakt.
+ */
+import Arrow from './Arrow.astro';
+import { site } from '../data/site';
+
+const layers = [
+  { src: '/images/hero/ver.svg', depth: 0.15, z: 1 },
+  { src: '/images/hero/midden.svg', depth: 0.45, z: 3 },
+  { src: '/images/hero/dichtbij.svg', depth: 0.7, z: 4 },
+  { src: '/images/hero/voor.svg', depth: 1, z: 5 },
+];
+---
+<section class="scene" data-scene aria-labelledby="scene-title">
+  <div class="scene__stage">
+    <div class="scene__sky" data-depth="0.05" aria-hidden="true"></div>
+    {layers.map((l) => (
+      <img class="scene__layer" src={l.src} alt="" data-depth={l.depth} style={`z-index:${l.z}`} decoding="async" fetchpriority="high" />
+    ))}
+    <h1 class="scene__word" id="scene-title" data-depth="0.3"><span>{site.name}</span></h1>
+  </div>
+
+  <div class="scene__bar">
+    <p class="scene__lead">Ferienhaus im Harz. Wald, Feuer, Wasser, Stille.</p>
+    <!-- Snelle aanvraag: stuurt de data door naar /kontakt/, waar het formulier ze invult. -->
+    <form class="quick" action="/kontakt/" method="get">
+      <label class="quick__field">
+        <span>Anreise</span>
+        <input type="date" name="anreise" />
+      </label>
+      <label class="quick__field">
+        <span>Abreise</span>
+        <input type="date" name="abreise" />
+      </label>
+      <button class="btn btn--glut" type="submit">Aufenthalt anfragen <Arrow /></button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Diepte-effect: bij scrollen en (op desktop) bij muisbeweging schuiven
+  // de lagen met verschillende snelheid. Uit bij 'reduced motion'.
+  const scene = document.querySelector<HTMLElement>('[data-scene]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (scene && !calm) {
+    const items = [...scene.querySelectorAll<HTMLElement>('[data-depth]')].map((el) => ({
+      el,
+      d: parseFloat(el.dataset.depth || '0'),
+    }));
+    let mx = 0, my = 0, tx = 0, ty = 0, sy = 0, frame = 0;
+
+    const render = () => {
+      frame = 0;
+      tx += (mx - tx) * 0.08;
+      ty += (my - ty) * 0.08;
+      const h = scene.offsetHeight;
+      const y = Math.min(sy, h);
+      for (const { el, d } of items) {
+        // Verre lagen blijven 'hangen' bij scrollen, de voorgrond schuift mee.
+        const down = y * (1 - d) * 0.55;
+        el.style.translate = `${(tx * d * 18).toFixed(2)}px ${(down + ty * d * 8).toFixed(2)}px`;
+      }
+      scene.style.setProperty('--fade', String(Math.max(0, 1 - y / (h * 0.7))));
+      if (Math.abs(mx - tx) > 0.001 || Math.abs(my - ty) > 0.001) frame = requestAnimationFrame(render);
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(render); };
+
+    addEventListener('scroll', () => { sy = scrollY; queue(); }, { passive: true });
+    if (matchMedia('(pointer: fine)').matches) {
+      scene.addEventListener('pointermove', (e) => {
+        mx = (e.clientX / innerWidth - 0.5) * -2;
+        my = (e.clientY / innerHeight - 0.5) * -2;
+        queue();
+      });
+      scene.addEventListener('pointerleave', () => { mx = 0; my = 0; queue(); });
+    }
+    sy = scrollY;
+    queue();
+  }
+</script>

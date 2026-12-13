@@ -4,7 +4,7 @@ import Arrow from '../components/Arrow.astro';
 import { site } from '../data/site';
 ---
 <Base title="Kontakt" description="Fragen Sie Ihren Aufenthalt in Waldweben an.">
-  <section class="section">
+  <section class="section page-head">
     <div class="wrap">
       <h1>Ihr Aufenthalt in Waldweben</h1>
 
@@ -86,6 +86,14 @@ import { site } from '../data/site';
     const error = form.querySelector<HTMLElement>('#fehler')!;
     const errorText = error.querySelector<HTMLElement>('[data-error-text]')!;
     const defaultError = errorText.innerHTML;
+
+    // Data uit de snelle aanvraag op de homepage (?anreise=…&abreise=…) invullen.
+    const params = new URLSearchParams(location.search);
+    for (const key of ['anreise', 'abreise']) {
+      const v = params.get(key);
+      const input = form.querySelector<HTMLInputElement>(`#${key}`);
+      if (v && input && /^\d{4}-\d{2}-\d{2}$/.test(v)) input.value = v;
+    }
 
     const show = (el: HTMLElement) => {
       [ok, error].forEach((m) => m.classList.toggle('is-shown', m === el));

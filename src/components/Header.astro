@@ -1,8 +1,10 @@
 ---
 import { nav, site } from '../data/site';
+interface Props { over?: boolean }
+const { over = false } = Astro.props;
 const path = Astro.url.pathname;
 ---
-<header class="site-header">
+<header class:list={['site-header', { 'site-header--over': over }]}>
   <a href="/" class="brand">{site.name}</a>
   <nav class="nav" aria-label="Hauptmenü">
     {nav.map((item) => (
