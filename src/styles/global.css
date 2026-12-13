@@ -83,7 +83,7 @@ p { margin: 0; text-wrap: pretty; }
 .nav { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; align-items: center; justify-content: flex-end; }
 .nav__link:not(.btn) { text-decoration: none; }
 .nav__link:not(.btn):hover { text-decoration: underline; }
-.nav__link[aria-current='page'] { text-decoration: underline; }
+.nav__link[aria-current='page']:not(.btn) { text-decoration: underline; }
 .nav .btn { min-height: 2.5rem; padding: .45rem 1.1rem; }
 .site-header--over .nav .btn { background: var(--spar); color: var(--licht); text-shadow: none; }
 .site-header--over .nav .btn:hover { background: var(--moos); }
@@ -259,7 +259,7 @@ p { margin: 0; text-wrap: pretty; }
 .site-footer h2 { font-size: .95rem; font-stretch: 100%; color: var(--licht); margin-bottom: .75rem; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
 .site-footer address { font-style: normal; display: grid; gap: .2rem; }
-.footer__mark { font-weight: 820; font-stretch: 125%; text-transform: uppercase; letter-spacing: .06em; color: var(--licht); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; }
+.footer__mark { font-family: 'Great Vibes', cursive; color: var(--licht); font-size: clamp(2.4rem, 4vw, 3rem); line-height: 1; margin-bottom: .3rem; }
 .footer__grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid rgb(237 241 237 / .16); font-size: .9rem; }
 .footer__legal { display: flex; gap: 1.25rem; }
